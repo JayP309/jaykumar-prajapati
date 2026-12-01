@@ -1,48 +1,97 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { isHidiActive } from '../utils/careerConfig';
 
-const skillCategories = [
-  {
-    title: 'CAD & Other Softwares',
-    color: '#0079c1',
-    skills: [
-      { name: 'ANSYS Workbench & APDL', pct: 95 },
-      { name: 'SolidWorks', pct: 88 },
-      { name: 'PTC CREO', pct: 85 },
-      { name: 'AutoCAD', pct: 85 },
-      { name: 'CFD / ANSYS Fluent', pct: 85 },
-      { name: 'Revit MEP', pct: 82 },
-      { name: 'ABAQUS', pct: 80 },
-      { name: 'Bluebeam Revu', pct: 80 },
-    ]
-  },
-  {
-    title: 'Codes & Standards',
-    color: '#7c3aed',
-    skills: [
-      { name: 'ASME Sec VIII Div 2', pct: 90 },
-      { name: 'ASME B31.3', pct: 90 },
-      { name: 'API 579-1 FFS', pct: 90 },
-      { name: 'ASME B31J', pct: 88 },
-      { name: 'ASME B16.5', pct: 88 },
-      { name: 'ASME FFS-1 Fitness-for-Service', pct: 88 },
-      { name: 'ASME Sec II Part D', pct: 85 },
-      { name: 'ASME PCC-1 Appendix O', pct: 83 },
-    ]
-  },
-  {
-    title: 'Programming & Data Analysis',
-    color: '#10b981',
-    skills: [
-      { name: 'EXCEL VBA', pct: 90 },
-      { name: 'Python', pct: 82 },
-      { name: 'MATLAB', pct: 82 },
-      { name: 'Power Query', pct: 80 },
-    ]
+const getSkillCategories = () => {
+  const isHidi = isHidiActive();
+
+  if (isHidi) {
+    return [
+      {
+        title: 'CAD, BIM & Engineering Softwares',
+        color: '#0079c1',
+        skills: [
+          { name: 'Revit MEP & BIM Coordination', pct: 88 },
+          { name: 'AutoCAD', pct: 88 },
+          { name: 'Bluebeam Revu', pct: 85 },
+          { name: 'ANSYS Workbench & APDL', pct: 95 },
+          { name: 'SolidWorks', pct: 88 },
+          { name: 'CFD / ANSYS Fluent', pct: 85 },
+          { name: 'PTC CREO', pct: 85 },
+          { name: 'ABAQUS', pct: 80 },
+        ]
+      },
+      {
+        title: 'Codes, Standards & Building Systems',
+        color: '#7c3aed',
+        skills: [
+          { name: 'ASHRAE 55 / 62.1 / 90.1', pct: 90 },
+          { name: 'NBC & NECB Energy Codes', pct: 88 },
+          { name: 'HVAC Load & Hydronic Design', pct: 88 },
+          { name: 'ASME Sec VIII Div 2', pct: 90 },
+          { name: 'ASME B31.3 & B31J', pct: 90 },
+          { name: 'API 579-1 / ASME FFS-1', pct: 90 },
+          { name: 'ASME B16.5', pct: 88 },
+          { name: 'ASME Sec II Part D', pct: 85 },
+        ]
+      },
+      {
+        title: 'Programming & Data Analysis',
+        color: '#10b981',
+        skills: [
+          { name: 'EXCEL VBA', pct: 90 },
+          { name: 'Python', pct: 82 },
+          { name: 'MATLAB', pct: 82 },
+          { name: 'Power Query', pct: 80 },
+        ]
+      }
+    ];
   }
-];
+
+  return [
+    {
+      title: 'CAD & Other Softwares',
+      color: '#0079c1',
+      skills: [
+        { name: 'ANSYS Workbench & APDL', pct: 95 },
+        { name: 'SolidWorks', pct: 88 },
+        { name: 'PTC CREO', pct: 85 },
+        { name: 'AutoCAD', pct: 85 },
+        { name: 'CFD / ANSYS Fluent', pct: 85 },
+        { name: 'Revit MEP', pct: 82 },
+        { name: 'ABAQUS', pct: 80 },
+        { name: 'Bluebeam Revu', pct: 80 },
+      ]
+    },
+    {
+      title: 'Codes & Standards',
+      color: '#7c3aed',
+      skills: [
+        { name: 'ASME Sec VIII Div 2', pct: 90 },
+        { name: 'ASME B31.3', pct: 90 },
+        { name: 'API 579-1 FFS', pct: 90 },
+        { name: 'ASME B31J', pct: 88 },
+        { name: 'ASME B16.5', pct: 88 },
+        { name: 'ASME FFS-1 Fitness-for-Service', pct: 88 },
+        { name: 'ASME Sec II Part D', pct: 85 },
+        { name: 'ASME PCC-1 Appendix O', pct: 83 },
+      ]
+    },
+    {
+      title: 'Programming & Data Analysis',
+      color: '#10b981',
+      skills: [
+        { name: 'EXCEL VBA', pct: 90 },
+        { name: 'Python', pct: 82 },
+        { name: 'MATLAB', pct: 82 },
+        { name: 'Power Query', pct: 80 },
+      ]
+    }
+  ];
+};
 
 export default function Skills() {
+  const skillCategories = getSkillCategories();
   let skillCounter = 0;
 
   return (

@@ -923,7 +923,11 @@ export default function ProjectsPage({ onBack, initialProjectNum }) {
           </p>
           <h1 className="leading-tight mb-5"
             style={{ fontFamily: "'Cormorant Garamond', serif", fontStyle: "italic", fontWeight: 600, color: "#0f172a", fontSize: 'clamp(2rem, 6vw, 4rem)' }}>
-            Mechanical Design & <span className="text-sky-600">Integrity Analysis</span>
+            {isHidi ? (
+              <>HVAC, Mechanical Design & <span className="text-sky-600">Integrity Analysis</span></>
+            ) : (
+              <>Mechanical Design & <span className="text-sky-600">Integrity Analysis</span></>
+            )}
           </h1>
           <p className="max-w-xl mx-auto text-slate-500 text-sm sm:text-base leading-relaxed mb-10">
             {isHidi 

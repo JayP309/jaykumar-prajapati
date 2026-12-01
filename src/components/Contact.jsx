@@ -105,7 +105,9 @@ export default function Contact() {
             Get in Touch
           </h2>
           <p className="mt-3 text-sm sm:text-base max-w-md mx-auto" style={{ color: 'var(--text-2)' }}>
-            Open to Mechanical Engineering and EIT roles in oil & gas, pressure equipment, and piping stress. Have an opportunity? Let's talk.
+            {isHidi
+              ? "Mechanical EIT at The Hidi Group — always happy to connect on building mechanical systems, HVAC design, BIM coordination, and engineering collaborations."
+              : "Open to Mechanical Engineering and EIT roles in oil & gas, pressure equipment, and piping stress. Have an opportunity? Let's talk."}
           </p>
         </div>
 

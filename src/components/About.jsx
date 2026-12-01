@@ -141,6 +141,7 @@ const getCards = () => {
 };
 
 export default function About({ onNavigate }) {
+  const isHidi = isHidiActive();
   const cards = getCards();
   const leftRef = useRef(null);
   const rightRef = useRef(null);
@@ -202,15 +203,31 @@ export default function About({ onNavigate }) {
           {/* Right — bio + stats */}
           <div ref={rightRef} className="flex-1 flex flex-col justify-between gap-6">
             <div className="space-y-4">
-              <p className="text-sm sm:text-base leading-7" style={{ color: 'var(--text-2)' }}>
-                I'm Jay Prajapati, a Mechanical Engineer in Training (EIT – APEGA) with a Master of Mechanical & Manufacturing Engineering from the Schulich School of Engineering, University of Calgary, and {expYears} years of oil and gas engineering experience.
-              </p>
-              <p className="text-sm sm:text-base leading-7" style={{ color: 'var(--text-2)' }}>
-                My work focuses on FEA-based mechanical analysis, mechanical integrity assessment, piping stress engineering, and technical documentation across concurrent industrial client projects at Zachry Integrity Engineering Ltd. The approach has always been to dig into the mechanics of why equipment behaves the way it does under load — not just report findings, but understand the physics driving them.
-              </p>
-              <p className="text-sm sm:text-base leading-7" style={{ color: 'var(--text-2)' }}>
-                I bring ANSYS, SolidWorks, Python, MATLAB, ASME and API code knowledge, ABSA AB-520 regulatory experience, a Lean Six Sigma Green Belt, and a track record of producing engineering deliverables that operations and integrity teams can act on.
-              </p>
+              {isHidi ? (
+                <>
+                  <p className="text-sm sm:text-base leading-7" style={{ color: 'var(--text-2)' }}>
+                    I'm Jay Prajapati, a Mechanical Engineer in Training (EIT – APEGA) with a Master of Mechanical & Manufacturing Engineering from the Schulich School of Engineering, University of Calgary, and {expYears} years of engineering experience spanning building services and industrial mechanical integrity.
+                  </p>
+                  <p className="text-sm sm:text-base leading-7" style={{ color: 'var(--text-2)' }}>
+                    Currently serving as a Mechanical EIT at The Hidi Group, my work focuses on building mechanical systems design, HVAC & hydronic distribution, thermal load modeling, and Revit MEP BIM coordination — building on prior FEA and fitness-for-service experience at Zachry Integrity Engineering Ltd.
+                  </p>
+                  <p className="text-sm sm:text-base leading-7" style={{ color: 'var(--text-2)' }}>
+                    I bring Revit MEP, AutoCAD, Bluebeam Revu, ANSYS, SolidWorks, Python, ASHRAE (55, 62.1, 90.1), NBC/NECB & ASME/API code knowledge, and a Lean Six Sigma Green Belt to deliver coordinated, code-compliant engineering solutions.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="text-sm sm:text-base leading-7" style={{ color: 'var(--text-2)' }}>
+                    I'm Jay Prajapati, a Mechanical Engineer in Training (EIT – APEGA) with a Master of Mechanical & Manufacturing Engineering from the Schulich School of Engineering, University of Calgary, and {expYears} years of oil and gas engineering experience.
+                  </p>
+                  <p className="text-sm sm:text-base leading-7" style={{ color: 'var(--text-2)' }}>
+                    My work focuses on FEA-based mechanical analysis, mechanical integrity assessment, piping stress engineering, and technical documentation across concurrent industrial client projects at Zachry Integrity Engineering Ltd. The approach has always been to dig into the mechanics of why equipment behaves the way it does under load — not just report findings, but understand the physics driving them.
+                  </p>
+                  <p className="text-sm sm:text-base leading-7" style={{ color: 'var(--text-2)' }}>
+                    I bring ANSYS, SolidWorks, Python, MATLAB, ASME and API code knowledge, ABSA AB-520 regulatory experience, a Lean Six Sigma Green Belt, and a track record of producing engineering deliverables that operations and integrity teams can act on.
+                  </p>
+                </>
+              )}
             </div>
 
             {/* Stats */}
